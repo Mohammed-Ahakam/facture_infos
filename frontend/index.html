@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice Extractor AI</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <style>
+        .glass {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+    </style>
+</head>
+
+<body class="gradient-bg min-h-screen text-gray-800 font-sans">
+
+    <div class="container mx-auto px-4 py-10 max-w-4xl">
+
+        <!-- Header -->
+        <header class="text-center mb-10 text-white">
+            <h1 class="text-5xl font-bold mb-4 drop-shadow-md">Invoice Extractor AI</h1>
+            <p class="text-xl opacity-90">Upload your invoice image and let AI extract the details instantly.</p>
+        </header>
+
+        <!-- Main Card -->
+        <div class="glass rounded-3xl shadow-2xl p-8 mb-8">
+
+            <!-- Upload Section -->
+            <div id="upload-section" class="mb-8">
+                <div class="border-4 border-dashed border-indigo-200 rounded-2xl p-10 text-center hover:bg-slate-50 transition-colors cursor-pointer relative"
+                    id="drop-zone">
+                    <input type="file" id="file-input" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                        accept="image/*">
+
+                    <div class="space-y-4" id="upload-content">
+                        <i class="fas fa-cloud-upload-alt text-6xl text-indigo-500"></i>
+                        <h3 class="text-2xl font-semibold text-gray-700">Drag & Drop or Click to Upload</h3>
+                        <p class="text-gray-500">Supports JPG, PNG, TIFF (Max 10MB)</p>
+                    </div>
+
+                    <!-- Preview State (Hidden by default) -->
+                    <div id="preview-content" class="hidden flex flex-col items-center">
+                        <img id="image-preview" class="max-h-64 rounded-lg shadow-md mb-4" src="" alt="Preview">
+                        <p id="filename-display" class="font-medium text-gray-700"></p>
+                        <button id="remove-file-btn"
+                            class="mt-2 text-red-500 hover:text-red-600 text-sm font-semibold">Remove File</button>
+                    </div>
+                </div>
+
+                <!-- Action Button -->
+                <div class="mt-6 text-center">
+                    <button id="extract-btn"
+                        class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-full shadow-lg transform transition hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed hidden">
+                        <i class="fas fa-magic mr-2"></i> Extract Information
+                    </button>
+                    <div id="loading-spinner" class="hidden mt-4">
+                        <div class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600"></div>
+                        <p class="text-indigo-600 mt-2 font-medium">Processing Invoice...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Section (Hidden by default) -->
+            <div id="results-section" class="hidden animate-fade-in">
+                <div class="flex justify-between items-center mb-6 border-b pb-4">
+                    <h2 class="text-3xl font-bold text-gray-800">Extracted Data</h2>
+                    <button id="download-csv-btn"
+                        class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-lg shadow transition">
+                        <i class="fas fa-file-csv mr-2"></i> Download CSV
+                    </button>
+                </div>
+
+                <div class="overflow-x-auto rounded-lg border border-gray-200">
+                    <table class="min-w-full bg-white">
+                        <tbody class="divide-y divide-gray-200" id="results-body">
+                            <!-- Dynamic Rows will be injected here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+
+</html>
